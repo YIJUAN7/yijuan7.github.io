@@ -168,6 +168,7 @@
           <ul class="spec">
             <li><span>模型</span><div><b>Qwen4-35B-A3B</b>（GGUF 量化 UD-IQ4_XS）</div></li>
             <li><span>引擎</span><div><b>strata</b>（q4-lite 后端，256K 上下文，KV int8，未启用投机解码）</div></li>
+            <li><span>Agent</span><div><b>pi</b>（本地编码智能体，模型后端接入 strata 服务）</div></li>
             <li><span>占用</span><div>显存 7.7 / 8GB · 内存占用 ≈ 23.7GB（专家权重驻留 RAM ≈ 16.3GB）</div></li>
             <li><span>速度</span><div>decode ≈ <b>95 tok/s</b> · prefill ≈ 1,691 tok/s</div></li>
           </ul>
@@ -243,6 +244,7 @@
           <ul class="spec">
             <li><span>模型</span><div><b>Qwen4-35B-A3B</b>（NVFP4 量化，.basalt 格式）</div></li>
             <li><span>引擎</span><div><b>basalt</b>（256K 上下文，KV int8，投机解码）</div></li>
+            <li><span>Agent</span><div><b>pi</b>（本地编码智能体，模型后端接入 basalt 服务）</div></li>
             <li><span>占用</span><div>显存 7.7 / 8GB（含专家缓存 ≈ 4GB）· 内存占用 ≈ 23.5GB（其中专家权重驻留 RAM ≈ 18.5GB）</div></li>
             <li><span>速度</span><div><b>prefill 5000+ tok/s</b> · <b>decode 130+ tok/s</b>（波动较大：低至数十、高至约 200，投机解码接受率 42% – 86%）</div></li>
           </ul>
