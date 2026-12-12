@@ -59,10 +59,16 @@
   .panel li b { color: var(--text); font-weight: 600; }
   .dot.strata { background: var(--accent); }
   .dot.basalt { background: var(--orange); }
-  .prompt-box {
-    background: #0a0e14; border: 1px solid var(--border); border-radius: 8px;
-    padding: 14px 16px; font-size: .88rem; color: var(--muted); margin-top: 12px;
+  .env-panel { margin-bottom: 20px; }
+  .panel ul.spec { list-style: none; }
+  .panel ul.spec li {
+    display: grid; grid-template-columns: 44px 1fr; gap: 0 14px;
+    align-items: baseline; padding: 4px 0;
   }
+  .panel ul.spec li > span { color: var(--muted); font-size: .85rem; }
+  .panel ul.spec li > div { color: var(--muted); font-size: .93rem; }
+  .panel ul.spec li > div b { color: var(--text); font-weight: 600; }
+  .todo { font-style: normal; color: #6e7681; font-size: .82rem; }
   /* ---- 成品展示 ---- */
   .viewbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
   .viewbar .hint { color: var(--muted); font-size: .85rem; margin-left: auto; }
@@ -147,14 +153,23 @@
 
     <section>
       <h2>实验设置<span class="en">Setup</span></h2>
+      <div class="panel env-panel">
+        <h3>运行环境</h3>
+        <ul class="spec">
+          <li><span>CPU</span><div>Intel Core Ultra 7 265K（20 核 · 20 线程，最高 5.6GHz）</div></li>
+          <li><span>GPU</span><div>NVIDIA GeForce RTX 5060（8GB VRAM）</div></li>
+          <li><span>内存</span><div>30GB 系统 RAM</div></li>
+          <li><span>系统</span><div>Ubuntu 26.10 · Linux x86_64</div></li>
+        </ul>
+      </div>
       <div class="setup">
         <div class="panel">
           <h3><span class="dot strata"></span>A · strata 引擎 × UD-IQ4_XS</h3>
-          <ul>
-            <li>模型：<b>Qwen4-35B-A3B</b>（GGUF 量化 UD-IQ4_XS）</li>
-            <li>引擎：<b>strata</b>（q4-lite 后端，256K 上下文，KV int8，未启用投机解码）</li>
-            <li>部署：专家权重部分驻留 RAM，<b>732 个专家缓存进 8GB VRAM</b></li>
-            <li>解码速度：平均 <b>≈ 95 tok/s</b>，prefill ≈ 1,691 tok/s</li>
+          <ul class="spec">
+            <li><span>模型</span><div><b>Qwen4-35B-A3B</b>（GGUF 量化 UD-IQ4_XS）</div></li>
+            <li><span>引擎</span><div><b>strata</b>（q4-lite 后端，256K 上下文，KV int8，未启用投机解码）</div></li>
+            <li><span>占用</span><div>VRAM 7.7 / 8GB（732 个专家缓存 ≈ 1.2GB）· 系统 RAM 25.9 / 30GB<i class="todo">（更多占用数据待补）</i></div></li>
+            <li><span>速度</span><div>decode ≈ <b>95 tok/s</b> · prefill ≈ 1,691 tok/s</div></li>
           </ul>
           <details class="cfg"><summary>strata 配置文件 strata-qwen4-35b-a3b-ud-iq4_xs.json</summary><pre>{
  &quot;exe&quot;: &quot;component:strata-q4-lite&quot;,
@@ -222,21 +237,15 @@
   &quot;tap&quot;: &quot;block-input&quot;
  }
 }</pre></details>
-          <div class="prompt-box">
-            <b style="color:var(--text)"></b>运行环境：RTX 5060 8GB · 20 核 CPU · 专家权重 25.9/30GB 系统内存，732 个专家缓存进 VRAM，prompt 复用率 99%。
-          </div>
         </div>
         <div class="panel">
           <h3><span class="dot basalt"></span>B · basalt 引擎 × NVFP4</h3>
-          <ul>
-            <li>模型：<b>Qwen4-35B-A3B</b>（NVFP4 量化，.basalt 格式）</li>
-            <li>引擎：<b>basalt</b>（256K 上下文，KV int8，投机解码）</li>
-            <li>部署：5.9GB 权重进 GPU + 13.7GB 专家权重驻留 RAM</li>
-            <li>速度：<b>prefill 5000+ tok/s</b> · <b>decode 130+ tok/s</b>（波动较大：低至数十、高至约 200，投机解码接受率 42% – 86%）</li>
+          <ul class="spec">
+            <li><span>模型</span><div><b>Qwen4-35B-A3B</b>（NVFP4 量化，.basalt 格式）</div></li>
+            <li><span>引擎</span><div><b>basalt</b>（256K 上下文，KV int8，投机解码）</div></li>
+            <li><span>占用</span><div>GPU 权重 5.9GB · RAM 专家权重 13.7GB<i class="todo">（更多占用数据待补）</i></div></li>
+            <li><span>速度</span><div><b>prefill 5000+ tok/s</b> · <b>decode 130+ tok/s</b>（波动较大：低至数十、高至约 200，投机解码接受率 42% – 86%）</div></li>
           </ul>
-          <div class="prompt-box">
-            <b style="color:var(--text)">同一提示词</b>：十三节完整规格书 —— 上午十点的蓝绿色海面、青蓝色童话木屋托一棵树；严格色彩脚本与「十条不要变丑」禁令；精确坐标与尺寸总表；实时平面反射海水 + Fresnel + 碎沫 + 水下鱼影；程序化天空与云；大量动画（风筝、海鸥、蝴蝶、风车、肥皂泡、炊烟…）；three@0.170.0 单 HTML 文件、全部程序化生成、控制台零报错。
-          </div>
           <details class="cfg"><summary>basalt 配置文件 basalt_config.json</summary><pre>{
   &quot;version&quot;: 2,
   &quot;models&quot;: [
