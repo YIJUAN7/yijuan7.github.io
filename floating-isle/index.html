@@ -104,7 +104,7 @@
   td .win { color: var(--accent2); }
   td.dim { color: var(--muted); }
 
-  /* ---- 开发记录 ---- */
+  /* ---- 过程复盘 ---- */
   .devlog { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 900px) { .devlog { grid-template-columns: 1fr; } }
   .devlog .panel p { color: var(--muted); font-size: .92rem; margin-bottom: 10px; }
@@ -136,7 +136,7 @@
           <h3><span class="dot strata"></span>A · strata 引擎 × UD-IQ4_XS</h3>
           <ul>
             <li>模型：<b>Qwen4-35B-A3B</b>（GGUF 量化 UD-IQ4_XS）</li>
-            <li>引擎：<b>strata</b>（q4-lite 后端，256K 上下文，KV int8，MTP 草稿解码）</li>
+            <li>引擎：<b>strata</b>（q4-lite 后端，256K 上下文，KV int8，未启用投机解码）</li>
             <li>部署：专家权重部分驻留 RAM，<b>732 个专家缓存进 8GB VRAM</b></li>
             <li>解码速度：平均 <b>≈ 95 tok/s</b>，prefill ≈ 1,691 tok/s</li>
           </ul>
@@ -231,18 +231,13 @@
             <td>1804 行 / 84KB</td>
             <td>2160 行 / 96KB</td>
           </tr>
-          <tr>
-            <td>开发记录</td>
-            <td><a href="strata/devlog.md">完整开发记录（含报错复盘与经验教训）↗</a></td>
-            <td class="dim">无独立文档，交付时附实现要点清单</td>
-          </tr>
         </table>
       </div>
 
       <div class="devlog" style="margin-top:20px">
         <div class="panel">
           <h3><span class="dot strata"></span>A 的过程复盘（strata）</h3>
-          <p>首轮一次性生成 84KB 完整场景，但用户在浏览器实跑后发现两个运行时错误：<b>材质常量漏定义</b>（30 余处引用了未定义的 <code>matWoodLight</code>）和<b>多参数函数位置错位</b>（漏传 parent 导致 <code>parent.add is not a function</code>）。这类错误语法检查抓不住，模型随后写了「引用 vs 定义」集合比对脚本和调用模式扫描逐一排查修复，并沉淀了一份很详细的开发记录。</p>
+          <p>首轮一次性生成 84KB 完整场景，但用户在浏览器实跑后发现两个运行时错误：<b>材质常量漏定义</b>（30 余处引用了未定义的 <code>matWoodLight</code>）和<b>多参数函数位置错位</b>（漏传 parent 导致 <code>parent.add is not a function</code>）。这类错误语法检查抓不住，模型随后写了「引用 vs 定义」集合比对脚本和调用模式扫描逐一排查修复。</p>
         </div>
         <div class="panel">
           <h3><span class="dot basalt"></span>B 的过程复盘（basalt）</h3>
