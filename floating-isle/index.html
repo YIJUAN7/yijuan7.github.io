@@ -213,7 +213,7 @@
           </tr>
           <tr>
             <td>验证方式</td>
-            <td>环境无浏览器：仅 <code>node --check</code> 语法校验 + 定制静态扫描脚本</td>
+            <td>全程未实际运行（原因不明）：仅 <code>node --check</code> 语法校验 + 定制静态扫描脚本</td>
             <td class="win">无头 Chromium（SwiftShader 软件渲染）实测双构图、检查控制台 ✔</td>
           </tr>
           <tr>
@@ -241,12 +241,33 @@
         </div>
         <div class="panel">
           <h3><span class="dot basalt"></span>B 的过程复盘（basalt）</h3>
-          <p>单轮 18.3 分钟内完成全文写入，随后主动跑了 <b>46 次 bash 自检</b>（语法校验、引用核对），并调用<b>无头 Chromium 实跑渲染</b>验证桌面与手机竖屏两种构图、确认控制台零报错后才交付——把 A 需要用户实跑才能暴露的问题在交付前自己拦住了。</p>
+          <p>单轮 18.3 分钟内完成全文写入，随后主动跑了 <b>46 次 bash 自检</b>（语法校验、引用核对），并调用<b>无头 Chromium 实跑渲染</b>验证桌面与手机竖屏两种构图、确认控制台零报错后才交付——整个开发过程中有实际的运行与截图测试（原因不明的对照：A 全程没有实际运行过）。</p>
         </div>
       </div>
 
+      <h2 style="margin-top:36px">画面问题清单<span class="en">Visual Review · 人工对比后记录</span></h2>
+      <div class="devlog">
+        <div class="panel">
+          <h3><span class="dot strata"></span>A · strata 的画面问题</h3>
+          <ul>
+            <li>自行车<b>轮胎穿模</b>，陷入地面</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><span class="dot basalt"></span>B · basalt 的画面问题</h3>
+          <ul>
+            <li>水中<b>倒影映射错误</b></li>
+            <li>木梯<b>横档角度错误</b></li>
+            <li>模型<b>面方向错误</b>：屋顶下侧的面朝向反了，从下往上看变成透明</li>
+          </ul>
+        </div>
+      </div>
+      <div class="verdict" style="margin-top:20px">
+        <b>两者共有：</b>模型重叠导致的<b>闪烁（z-fighting）</b>问题，见树木下方的地面。
+      </div>
+
       <div class="verdict">
-        <b>小结：</b>同一个模型家族、同一份提示词，差别来自量化与引擎组合下的行为表现。basalt × NVFP4 这轮<b>一次交付、自带实跑验证、速度上限更高</b>；strata × UD-IQ4_XS 首轮产出同样完整，但需要两轮报错修复往返，胜在把踩坑过程完整记录成了可复用的经验。两个成品都严格遵循了同一份规格书，值得点开上面的并排窗口对比画面细节。
+        <b>小结：</b>同一个模型家族、同一份提示词，差别来自量化与引擎组合下的行为表现。这轮对比里 <b>strata × UD-IQ4_XS 速度慢，但成品质量更高</b>——尽管全程没有实际运行测试，问题也比 basalt 少得多；<b>basalt × NVFP4 速度快</b>（单轮 18.3 分钟交付、自带运行与截图测试），但画面问题反而更多，而且这是经过多轮实际运行修复之后的结果。速度不等于质量，实跑验证也不保证几何正确性——两个方向的教训都很有价值。
       </div>
     </section>
 
