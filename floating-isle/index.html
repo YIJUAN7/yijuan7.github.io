@@ -529,9 +529,6 @@ Fresnel 控制反射强度随角度变化，同时保留水的底色。像清澈
     </section>
 
     <section>
-      <div class="verdict" style="margin: 0 0 22px;">
-        <b>结论：</b><span class="dot strata" style="margin-right:6px"></span>strata × UD-IQ4_XS 速度慢，但成品质量更高；<span class="dot basalt" style="margin-right:6px"></span>basalt × NVFP4 速度快——尤其 prefill 5000+ vs ≈1,691 tok/s，<b>接近 3 倍提升</b>——但质量不稳。
-      </div>
       <h2>成品并排展示<span class="en">Side by Side</span></h2>
       <div class="viewbar">
         <button class="btn active" id="btn-both" onclick="setView('both')">并排对比</button>
@@ -626,6 +623,8 @@ Fresnel 控制反射强度随角度变化，同时保留水的底色。像清澈
             <li>小船<b>模型样式与颜色较为奇怪</b>（不确定是设计审美问题还是其他原因）</li>
             <li>灯笼<b>未发光</b>，且错位比 basalt 版本更严重，效果不如 basalt</li>
             <li>树叶<b>走向未与树枝匹配</b>，这一点 basalt 做得更好</li>
+            <li>树木下方的<b>望远镜三角架上下翻转</b></li>
+            <li><b>桌子与栏杆穿模</b></li>
           </ul>
         </div>
         <div class="panel">
@@ -635,6 +634,8 @@ Fresnel 控制反射强度随角度变化，同时保留水的底色。像清澈
             <li>木梯<b>横档角度错误</b></li>
             <li>模型<b>面方向错误</b>：屋顶下侧的面朝向反了，从下往上看变成透明</li>
             <li>小船<b>侧面同样存在面朝向错误</b>：与屋顶下方一样，3D 引擎不渲染模型背面，导致侧面透明</li>
+            <li>后方底层<b>木斜撑穿模严重</b>：直接穿过了上层地板</li>
+            <li>房间<b>墙壁穿模到屋顶</b></li>
           </ul>
         </div>
       </div>
