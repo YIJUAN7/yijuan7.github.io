@@ -243,7 +243,7 @@
           <ul class="spec">
             <li><span>模型</span><div><b>Qwen4-35B-A3B</b>（NVFP4 量化，.basalt 格式）</div></li>
             <li><span>引擎</span><div><b>basalt</b>（256K 上下文，KV int8，投机解码）</div></li>
-            <li><span>占用</span><div>GPU 权重 5.9GB · RAM 专家权重 13.7GB<i class="todo">（更多占用数据待补）</i></div></li>
+            <li><span>占用</span><div>GPU ≈ 7.2 / 8GB（权重 5.9GB + 专家缓存 ≈ 3.7GB，约 1700 个专家驻留 VRAM）· RAM 专家权重 ≈ 17.3GB</div></li>
             <li><span>速度</span><div><b>prefill 5000+ tok/s</b> · <b>decode 130+ tok/s</b>（波动较大：低至数十、高至约 200，投机解码接受率 42% – 86%）</div></li>
           </ul>
           <details class="cfg"><summary>basalt 配置文件 basalt_config.json</summary><pre>{
